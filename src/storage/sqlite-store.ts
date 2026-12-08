@@ -169,6 +169,8 @@ export class SqliteStore {
       finishedAt?: string;
       durationMs: number;
       metrics: RunMetrics;
+      modelName?: string;
+      providerName?: string;
     }
   ): void {
     const finishedAt = input.finishedAt ?? new Date().toISOString();
@@ -181,6 +183,8 @@ export class SqliteStore {
       UPDATE runs SET
         status = ?,
         stop_reason = ?,
+        model_name = COALESCE(?, model_name),
+        provider_name = COALESCE(?, provider_name),
         finished_at = ?,
         duration_ms = ?,
         llm_calls = ?,
@@ -200,6 +204,8 @@ export class SqliteStore {
     stmt.run(
       input.status,
       safeReason,
+      input.modelName ?? null,
+      input.providerName ?? null,
       finishedAt,
       input.durationMs,
       input.metrics.llmCalls,

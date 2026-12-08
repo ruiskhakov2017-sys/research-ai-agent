@@ -4,7 +4,7 @@
  * временных ошибок и автоматическим запасным режимом без ключа (DuckDuckGo HTML -> Wikipedia API).
  */
 
-import { Type } from "@sinclair/typebox";
+import { Type } from "typebox";
 import { parseHTML } from "linkedom";
 import {
   BudgetExceededError,

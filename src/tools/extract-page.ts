@@ -6,7 +6,7 @@
  */
 
 import { Readability } from "@mozilla/readability";
-import { Type } from "@sinclair/typebox";
+import { Type } from "typebox";
 import { parseHTML } from "linkedom";
 import { redactSecrets } from "../security/log-redactor.ts";
 import {
