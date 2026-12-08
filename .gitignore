@@ -1,0 +1,12 @@
+node_modules/
+dist/
+data/*.sqlite
+data/*.sqlite-shm
+data/*.sqlite-wal
+data/reports/
+.env
+.env.local
+.env.*.local
+*.log
+playwright-report/
+test-results/
