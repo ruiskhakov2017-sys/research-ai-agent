@@ -21,7 +21,7 @@
 ---
 
 ## Stage 1 — Каркас проекта, хранилище SQLite и ядро безопасности (Guardrails Core)
-- **Status:** `IMPLEMENTED / IN REVIEW` (код и 10 автотестов реализованы по TDD RED→GREEN, ожидает приёмки владельцем перед коммитом)
+- **Status:** `MERGED / STAGE ACCEPTED` (PR #1 влит в `main` `a626cee`, CI зелёный)
 - **Class:** `H` (закладывает границы сетевой безопасности, целостность реестра ссылок и локальной БД до выхода агента в интернет — согласно п. 5.5.2 ТЗ)
 - **Source:** `Mentor_Homework_006.md` (п. 5.4, 5.5), `ProductSpec` (`PS-03..PS-06`)
 - **Objective:** Инициализировать проект Node.js 24 + TypeScript, реализовать персистентное хранилище `node:sqlite` и изолированные модули безопасности (`SsrfGuard`, `RunBudget`, `SourceRegistry`, `ReportSourceValidator`, `UntrustedContentIsolator`, `LogRedactor`), полностью покрытые тестами до подключения сети и LLM.
@@ -43,7 +43,7 @@
 ---
 
 ## Stage 2 — Исследовательские инструменты `web_search` и `extract_page`
-- **Status:** `PLANNED`
+- **Status:** `IMPLEMENTED / IN REVIEW` (утверждён основной провайдер Tavily + автоматический запасной режим без ключа DuckDuckGo/Wikipedia; реализованы оба инструмента и автотесты по TDD RED→GREEN)
 - **Class:** `H` (внешний сетевой ввод/вывод, контроль редиректов, байтовых лимитов и ошибок провайдеров)
 - **Source:** `Mentor_Homework_006.md` (п. 5.3, 5.4, 5.5.2)
 - **Objective:** Реализовать `Tool 1 (web_search)` и `Tool 2 (extract_page)` со строгими TypeBox-контрактами, проверкой редиректов через `SsrfGuard`, очисткой текста через `@mozilla/readability`, контролируемыми ретраями и регистрацией прочитанных страниц в `SourceRegistry`.

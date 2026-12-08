@@ -9,7 +9,13 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "node --test \"tests/**/*.test.ts\""
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "verify:stage2": "node scripts/verify-stage2-live.ts"
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "@sinclair/typebox": "^0.34.30",
+    "linkedom": "^0.18.9"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
