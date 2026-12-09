@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   verify:
-    name: Typecheck & Tests (Node 24)
+    name: Typecheck, Build, Tests & Browser E2E (Node 24)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -29,5 +29,14 @@ jobs:
       - name: Run TypeScript typecheck
         run: npm run typecheck
 
-      - name: Run automated tests
+      - name: Build frontend bundle
+        run: npm run build
+
+      - name: Run unit & integration tests
         run: npm test
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run real-browser E2E tests
+        run: npm run test:e2e

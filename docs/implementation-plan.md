@@ -60,7 +60,7 @@
 ---
 
 ## Stage 3 — Интеграция `Pi` Harness, режимы «Быстрый» и «Трибунал», отмена и телеметрия
-- **Status:** `IMPLEMENTED / IN REVIEW` (подключён `@earendil-works/pi-coding-agent@1.8.0` с отключением встроенных инструментов, реализованы режимы Fast и Tribunal, отмена и тесты защиты от Prompt Injection)
+- **Status:** `MERGED / STAGE ACCEPTED` (PR #3 влит в `main` `e1b3cf2`, CI зелёный)
 - **Class:** `H` (изоляция инструментов `Pi`, защита от Indirect Prompt Injection, управляемая остановка и учёт метрик)
 - **Source:** `Mentor_Homework_006.md` (п. 5.1, 5.2, 5.4, 7, 8)
 - **Objective:** Подключить `@earendil-works/pi-coding-agent`, гарантированно отключить все встроенные файловые/командные инструменты, собрать сквозной цикл исследования в режимах «Быстрый» и «Трибунал» (`Scout → Skeptic → Judge`), реализовать контролируемую остановку (`session.abort()`), сборку 6-раздельного отчёта с валидацией ссылок и полную телеметрию запуска.
@@ -79,7 +79,7 @@
 ---
 
 ## Stage 4 — Локальный HTTP/SSE сервер и современный Веб-Дашборд (React) + Browser E2E
-- **Status:** `PLANNED`
+- **Status:** `IMPLEMENTED / IN REVIEW` (реализованы HTTP/SSE сервер, Веб-Дашборд с 3 темами — тёмно-синяя, светлая, тёплая — и видимой панелью лимитов, плюс API и Playwright Browser E2E тесты)
 - **Class:** `M` (локальный API и пользовательский интерфейс поверх готового ядра)
 - **Source:** `Mentor_Homework_006.md` (`FR01`, `FR08`, `FR09`, `FR10`), `ProductSpec` (`PS-01..PS-06`)
 - **Objective:** Создать локальный HTTP API с живым SSE-потоком и современный веб-дашборд в стиле Antigravity / ChatGPT / Codeium, а затем проверить ключевые пользовательские сценарии в настоящем браузере через Playwright.
